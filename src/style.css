@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #EFE6D8;
+  --color-paper: #E4D7C3;
+  --color-charcoal: #2D2926;
+  --color-terracotta: #B85D43;
+  --color-sage: #677D6A;
+  --color-muted: #756B62;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #DFD2BE;
+  color: #2D2926;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(184, 93, 67, 0.22);
+  color: #2D2926;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #E4D7C3;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #C9B79C;
+  border: 2px solid #E4D7C3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #B85D43;
+}
+
+/* Latar meja kraft hangat */
+.desk-bg {
+  background-color: #DFD2BE;
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(255, 250, 240, 0.5), transparent 70%),
+    radial-gradient(rgba(45, 41, 38, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+/* Lembaran jurnal kertas katun dot-grid bersih */
+.journal-sheet {
+  position: relative;
+  background-color: #FAF6EE;
+  background-image:
+    /* Garis margin vertikal tipis khas buku catatan */
+    linear-gradient(to right, transparent 32px, rgba(184, 93, 67, 0.13) 32px, rgba(184, 93, 67, 0.13) 33px, transparent 33px),
+    /* Titik-titik dot-grid jurnal halus */
+    radial-gradient(rgba(45, 41, 38, 0.085) 1px, transparent 1px),
+    /* Tekstur serat kertas katun via SVG */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.038'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 24px 24px, 180px 180px;
+  box-shadow:
+    0 2px 4px rgba(45, 41, 38, 0.06),
+    0 24px 50px -16px rgba(45, 41, 38, 0.2);
+}
+
+/* Tumpukan lembar kertas kedua di belakang */
+.journal-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 6px -6px -6px 6px;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: #F0E6D6;
+  border: 1px solid rgba(45, 41, 38, 0.08);
+  transform: rotate(-0.5deg);
+  box-shadow: 0 12px 28px -12px rgba(45, 41, 38, 0.14);
+}
+
+/* Tumpukan lembar kertas ketiga di paling bawah */
+.journal-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 11px 6px -11px -6px;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: #E6D9C4;
+  border: 1px solid rgba(45, 41, 38, 0.08);
+  transform: rotate(0.6deg);
+}
+
+/* Efek stabilo pastel di belakang teks */
+.highlighter {
+  background: linear-gradient(104deg, rgba(184, 93, 67, 0) 0.9%, rgba(184, 93, 67, 0.16) 2.4%, rgba(184, 93, 67, 0.12) 97%, rgba(184, 93, 67, 0) 98.5%);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-soft {
+  animation: softFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .float-soft {
+    animation: none;
+  }
+}
